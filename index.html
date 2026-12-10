@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You, Astuti 🤍</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Caveat:wght@600;700&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #e06c88;
+      padding: 16px;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    /* Outer Pink Frame matching the screenshots */
+    .frame {
+      position: relative;
+      width: 100%;
+      max-width: 760px;
+      min-height: 460px;
+      background: #e26d88;
+      border-radius: 22px;
+      box-shadow: 0 20px 50px rgba(95, 22, 42, 0.35);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Wavy cream grid background SVG */
+    .wave-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .screen {
+      position: relative;
+      z-index: 2;
+      display: none;
+      width: 100%;
+      max-width: 580px;
+      padding: 28px 24px;
+      text-align: center;
+      animation: fadePop 0.35s ease;
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes fadePop {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Screen 1 layout (text left, puppy with rose right) */
+    .hero-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      text-align: center;
+    }
+
+    .big-heading {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(2.1rem, 5vw, 3rem);
+      font-weight: 700;
+      color: #a44a5d;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 0px #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .sub-bold {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.45rem, 3.5vw, 1.85rem);
+      font-weight: 700;
+      color: #3f2a30;
+      line-height: 1.2;
+    }
+
+    .sub-script {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.5rem, 3.5vw, 1.95rem);
+      font-weight: 600;
+      color: #8b5a65;
+      margin-bottom: 18px;
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    .pill-btn {
+      background: #b56576;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 30px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(138, 58, 76, 0.28);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      background: #9e4f60;
+    }
+
+    .dare-heading {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+      color: #a44a5d;
+      text-shadow: 2px 2px 0 #ffffff;
+      margin: 10px 0 16px;
+    }
+
+    .good-girl-text {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1.9rem, 4.5vw, 2.4rem);
+      font-weight: 700;
+      color: #4a353b;
+      margin: 8px 0 14px;
+    }
+
+    /* Final Sorry Card */
+    .sorry-box {
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid #f2b5c4;
+      border-radius: 20px;
+      padding: 20px 24px;
+      margin-top: 10px;
+      box-shadow: 0 10px 25px rgba(164, 74, 93, 0.15);
+      max-width: 440px;
+    }
+
+    .sorry-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      color: #a44a5d;
+      margin-bottom: 8px;
+    }
+
+    .sorry-msg {
+      font-size: 1rem;
+      line-height: 1.55;
+      color: #4a353b;
+      font-weight: 500;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -12px;
+      width: 10px;
+      height: 14px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 30;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <!-- Cream Grid + Organic Pink Wave Borders -->
+    <svg class="wave-bg" viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e8dfd9" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <!-- Base pink -->
+      <rect width="800" height="500" fill="#e26d88"/>
+      <!-- Organic cream grid blob -->
+      <path d="M 110,15 C 260,5 540,10 695,18 C 745,70 765,175 735,260 C 705,345 645,425 565,470 C 440,505 235,495 145,475 C 125,410 175,345 160,260 C 145,175 75,105 110,15 Z"
+            fill="#faf6f2"/>
+      <path d="M 110,15 C 260,5 540,10 695,18 C 745,70 765,175 735,260 C 705,345 645,425 565,470 C 440,505 235,495 145,475 C 125,410 175,345 160,260 C 145,175 75,105 110,15 Z"
+            fill="url(#grid)"/>
+    </svg>
+
+    <!-- SCREEN 1: HEY!! I made something for you -->
+    <section class="screen active" id="screen1">
+      <div class="hero-row">
+        <div class="hero-text">
+          <h1 class="big-heading">HEY!!</h1>
+          <p class="sub-bold">I made something for you</p>
+          <p class="sub-script">Do you want to see?</p>
+          <div class="btn-row">
+            <button class="pill-btn" onclick="showScreen('screen3')">Yes</button>
+            <button class="pill-btn" onclick="showScreen('screen2')">No</button>
+          </div>
+        </div>
+
+        <!-- Cute cartoon puppy holding a red rose -->
+        <svg width="165" height="175" viewBox="0 0 180 190" role="img" aria-label="Cute puppy holding a rose">
+          <!-- Floppy Ears -->
+          <ellipse cx="64" cy="64" rx="16" ry="28" transform="rotate(18 64 64)" fill="#d6b892" stroke="#5c432c" stroke-width="3"/>
+          <ellipse cx="128" cy="64" rx="16" ry="28" transform="rotate(-18 128 64)" fill="#d6b892" stroke="#5c432c" stroke-width="3"/>
+          <!-- Body -->
+          <ellipse cx="98" cy="134" rx="34" ry="38" fill="#f2dfc4" stroke="#5c432c" stroke-width="3"/>
+          <!-- Paws -->
+          <ellipse cx="78" cy="166" rx="13" ry="9" fill="#f2dfc4" stroke="#5c432c" stroke-width="3"/>
+          <ellipse cx="118" cy="166" rx="13" ry="9" fill="#f2dfc4" stroke="#5c432c" stroke-width="3"/>
+          <!-- Head -->
+          <circle cx="96" cy="64" r="34" fill="#f5e4cc" stroke="#5c432c" stroke-width="3"/>
+          <!-- Eyes -->
+          <circle cx="83" cy="60" r="4.5" fill="#2b1d12"/>
+          <circle cx="109" cy="60" r="4.5" fill="#2b1d12"/>
+          <circle cx="81.5" cy="58.5" r="1.5" fill="#ffffff"/>
+          <circle cx="107.5" cy="58.5" r="1.5" fill="#ffffff"/>
+          <!-- Nose & Smile -->
+          <ellipse cx="96" cy="70" rx="5.5" ry="4" fill="#2b1d12"/>
+          <path d="M90 77 Q96 83 102 77" fill="none" stroke="#2b1d12" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Cheeks -->
+          <ellipse cx="76" cy="70" rx="6" ry="3.5" fill="#f497aa" opacity="0.7"/>
+          <ellipse cx="116" cy="70" rx="6" ry="3.5" fill="#f497aa" opacity="0.7"/>
+          <!-- Rose Stem & Flower -->
+          <path d="M74 128 L38 78" stroke="#3b7a3e" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="52" cy="106" rx="9" ry="5" transform="rotate(-30 52 106)" fill="#4e9a51"/>
+          <circle cx="35" cy="72" r="13" fill="#d92638"/>
+          <path d="M27 70 Q35 60 43 70 Q35 82 27 70 Z" fill="#ff4d61"/>
+          <!-- Arm holding rose -->
+          <path d="M76 116 Q60 116 58 126 Q62 134 78 130" fill="#f2dfc4" stroke="#5c432c" stroke-width="3"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: HOW DARE YOU (when No is clicked) -->
+    <section class="screen" id="screen2">
+      <!-- Cute angry fluffy white puppy SVG -->
+      <svg width="160" height="160" viewBox="0 0 180 180" role="img" aria-label="Angry cute puppy">
+        <!-- Fluffy Ears -->
+        <circle cx="52" cy="68" r="22" fill="#f3f4f6" stroke="#9ca3af" stroke-width="3"/>
+        <circle cx="128" cy="68" r="22" fill="#f3f4f6" stroke="#9ca3af" stroke-width="3"/>
+        <!-- Body -->
+        <ellipse cx="90" cy="134" rx="34" ry="32" fill="#ffffff" stroke="#9ca3af" stroke-width="3"/>
+        <!-- Head -->
+        <circle cx="90" cy="74" r="38" fill="#ffffff" stroke="#9ca3af" stroke-width="3"/>
+        <!-- Angry Eyebrows -->
+        <path d="M68 62 L82 68" stroke="#374151" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M112 62 L98 68" stroke="#374151" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- Eyes -->
+        <circle cx="76" cy="73" r="4.5" fill="#1f2937"/>
+        <circle cx="104" cy="73" r="4.5" fill="#1f2937"/>
+        <!-- Nose & Frown -->
+        <ellipse cx="90" cy="83" rx="5.5" ry="4" fill="#1f2937"/>
+        <path d="M82 94 Q90 88 98 94" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Anime anger mark -->
+        <path d="M118 44 L123 49 M128 44 L123 49 M118 54 L123 49 M128 54 L123 49" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+
+      <h2 class="dare-heading">HOW DARE YOU</h2>
+      <button class="pill-btn" onclick="showScreen('screen1')">Go back</button>
+    </section>
+
+    <!-- SCREEN 3: That's a good Gurlll (when Yes is clicked) -->
+    <section class="screen" id="screen3">
+      <!-- Happy puppy with heart stickers -->
+      <svg width="165" height="165" viewBox="0 0 180 180" role="img" aria-label="Happy puppy with hearts">
+        <ellipse cx="52" cy="72" rx="16" ry="30" transform="rotate(15 52 72)" fill="#d6b892" stroke="#5c432c" stroke-width="3"/>
+        <ellipse cx="128" cy="72" rx="16" ry="30" transform="rotate(-15 128 72)" fill="#d6b892" stroke="#5c432c" stroke-width="3"/>
+        <ellipse cx="90" cy="136" rx="34" ry="32" fill="#f2dfc4" stroke="#5c432c" stroke-width="3"/>
+        <circle cx="90" cy="72" r="38" fill="#f5e4cc" stroke="#5c432c" stroke-width="3"/>
+        <!-- Happy Eyes -->
+        <circle cx="75" cy="68" r="5" fill="#2b1d12"/>
+        <circle cx="105" cy="68" r="5" fill="#2b1d12"/>
+        <circle cx="73.5" cy="66.5" r="1.8" fill="#ffffff"/>
+        <circle cx="103.5" cy="66.5" r="1.8" fill="#ffffff"/>
+        <!-- Nose & Happy Open Smile -->
+        <ellipse cx="90" cy="78" rx="6" ry="4.5" fill="#2b1d12"/>
+        <path d="M78 85 Q90 100 102 85 Z" fill="#f472b6" stroke="#2b1d12" stroke-width="2"/>
+        <!-- Little red hearts on forehead & cheeks -->
+        <text x="83" y="52" font-size="14">❤️</text>
+        <text x="60" y="83" font-size="12">❤️</text>
+        <text x="107" y="83" font-size="12">❤️</text>
+      </svg>
+
+      <p class="good-girl-text">That's a good Gurlll 🌸</p>
+      <button class="pill-btn" onclick="openFinalSorry()">Click</button>
+    </section>
+
+    <!-- SCREEN 4: Final Sorry Astuti Cartoon Page -->
+    <section class="screen" id="screen4">
+      <!-- Cute Crying Sorry Cartoon Puppy -->
+      <svg width="145" height="145" viewBox="0 0 180 180" role="img" aria-label="Crying sorry cartoon puppy">
+        <ellipse cx="52" cy="74" rx="16" ry="30" transform="rotate(22 52 74)" fill="#d6b892" stroke="#5c432c" stroke-width="3"/>
+        <ellipse cx="128" cy="74" rx="16" ry="30" transform="rotate(-22 128 74)" fill="#d6b892" stroke="#5c432c" stroke-width="3"/>
+        <ellipse cx="90" cy="138" rx="34" ry="30" fill="#f2dfc4" stroke="#5c432c" stroke-width="3"/>
+        <!-- Paws together pleading -->
+        <ellipse cx="83" cy="132" rx="10" ry="13" fill="#f5e4cc" stroke="#5c432c" stroke-width="2.5"/>
+        <ellipse cx="97" cy="132" rx="10" ry="13" fill="#f5e4cc" stroke="#5c432c" stroke-width="2.5"/>
+        <circle cx="90" cy="74" r="38" fill="#f5e4cc" stroke="#5c432c" stroke-width="3"/>
+        <!-- Sad Eyebrows -->
+        <path d="M68 62 L80 57" stroke="#5c432c" stroke-width="3" stroke-linecap="round"/>
+        <path d="M112 62 L100 57" stroke="#5c432c" stroke-width="3" stroke-linecap="round"/>
+        <!-- Puppy Eyes -->
+        <circle cx="76" cy="70" r="5" fill="#2b1d12"/>
+        <circle cx="104" cy="70" r="5" fill="#2b1d12"/>
+        <circle cx="74.5" cy="68.5" r="1.8" fill="#ffffff"/>
+        <circle cx="102.5" cy="68.5" r="1.8" fill="#ffffff"/>
+        <!-- Tears -->
+        <path d="M70 76 C66 85, 66 92, 70 94 C74 92, 74 85, 70 76 Z" fill="#60a5fa"/>
+        <path d="M110 76 C106 85, 106 92, 110 94 C114 92, 114 85, 110 76 Z" fill="#60a5fa"/>
+        <!-- Nose & Sad Wobbly Mouth -->
+        <ellipse cx="90" cy="80" rx="5.5" ry="4" fill="#2b1d12"/>
+        <path d="M82 91 Q90 85 98 91" fill="none" stroke="#2b1d12" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+
+      <div class="sorry-box">
+        <h2 class="sorry-title">Sorry yar Astuti 🥺</h2>
+        <p class="sorry-msg">I messed up, I know yar... I am really sorry 💕</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function launchConfetti() {
+      const colors = ['#ff4d8d', '#ffd166', '#06d6a0', '#4ea8de', '#c77dff'];
+      for (let i = 0; i < 45; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti';
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDuration = `${1.8 + Math.random() * 1.8}s`;
+        piece.style.animationDelay = `${Math.random() * 0.35}s`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4000);
+      }
+    }
+
+    function openFinalSorry() {
+      showScreen('screen4');
+      launchConfetti();
+    }
+  </script>
+</body>
+</html>
